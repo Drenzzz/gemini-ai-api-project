@@ -5,6 +5,7 @@ import { User, ChefHat } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MarkdownMessage } from "./markdown-message";
 import { TypingIndicator } from "./typing-indicator";
+import { useTypewriter } from "@/hooks/use-typewriter";
 
 interface MessageBubbleProps {
   role: "user" | "assistant";
@@ -14,6 +15,7 @@ interface MessageBubbleProps {
 
 export function MessageBubble({ role, content, isStreaming }: MessageBubbleProps) {
   const isUser = role === "user";
+  const typedContent = useTypewriter(content, !isUser && !!isStreaming, 108);
 
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: "easeOut" }} className={cn("flex gap-3", isUser ? "flex-row-reverse" : "flex-row")}>
@@ -25,11 +27,11 @@ export function MessageBubble({ role, content, isStreaming }: MessageBubbleProps
         <div className={cn(isUser ? "chat-bubble-user" : "chat-bubble-ai")}>
           {isUser ? (
             <p className="text-sm leading-relaxed">{content}</p>
-          ) : isStreaming && !content ? (
+          ) : isStreaming && !typedContent ? (
             <TypingIndicator />
           ) : (
             <>
-              <MarkdownMessage content={content} />
+              <MarkdownMessage content={typedContent} />
               {isStreaming && <span className="ml-0.5 inline-block animate-pulse text-primary">▋</span>}
             </>
           )}
