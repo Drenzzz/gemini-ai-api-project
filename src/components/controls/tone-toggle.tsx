@@ -9,7 +9,7 @@ interface ToneToggleProps {
 }
 
 const options: { value: ToneMode; label: string }[] = [
-  { value: "casual", label: "Casual" },
+  { value: "santai", label: "Santai" },
   { value: "formal", label: "Formal" },
 ];
 
@@ -20,12 +20,7 @@ export function ToneToggle({ tone, onChange }: ToneToggleProps) {
         <button
           key={opt.value}
           onClick={() => onChange(opt.value)}
-          className={cn(
-            "px-2.5 py-1 text-xs font-medium rounded-md transition-colors",
-            tone === opt.value
-              ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground",
-          )}
+          className={cn("px-2.5 py-1 text-xs font-medium rounded-md transition-colors", tone === opt.value ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}
         >
           {opt.label}
         </button>

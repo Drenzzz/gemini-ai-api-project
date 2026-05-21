@@ -4,7 +4,7 @@ import { dietModeSchema, toneModeSchema } from "@/lib/prompts";
 
 export const chatRequestSchema = z.object({
   messages: z.array(z.custom<UIMessage>()).max(20),
-  tone: toneModeSchema.default("casual"),
+  tone: toneModeSchema.default("santai"),
   dietMode: dietModeSchema.default("normal"),
 });
 

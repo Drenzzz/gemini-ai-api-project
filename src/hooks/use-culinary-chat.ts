@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import type { DietMode, ToneMode } from "@/lib/prompts";
 
 export function useCulinaryChat() {
-  const [tone, setTone] = useState<ToneMode>("casual");
+  const [tone, setTone] = useState<ToneMode>("santai");
   const [dietMode, setDietMode] = useState<DietMode>("normal");
 
   const transport = useMemo(

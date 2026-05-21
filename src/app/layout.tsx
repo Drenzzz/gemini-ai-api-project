@@ -17,9 +17,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Culinary — AI Cooking Assistant",
-  description:
-    "Your conversational cooking assistant powered by AI. Discover recipes, cooking tips, and meal ideas tailored to your preferences.",
+  title: "Culinary — Asisten Masak AI",
+  description: "Asisten masak konversasional berbasis AI. Temukan resep, tips memasak, dan ide makanan yang disesuaikan dengan preferensimu.",
 };
 
 export default function RootLayout({
@@ -28,17 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="id"
-      suppressHydrationWarning
-      className={cn(
-        "h-full",
-        "antialiased",
-        inter.variable,
-        playfair.variable,
-        "font-sans",
-      )}
-    >
+    <html lang="id" suppressHydrationWarning className={cn("h-full", "antialiased", inter.variable, playfair.variable, "font-sans")}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <ThemeProvider>
           <TooltipProvider>{children}</TooltipProvider>
