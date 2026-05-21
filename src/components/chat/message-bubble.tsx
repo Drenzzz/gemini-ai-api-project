@@ -9,58 +9,31 @@ import { TypingIndicator } from "./typing-indicator";
 interface MessageBubbleProps {
   role: "user" | "assistant";
   content: string;
-  isLoading?: boolean;
+  isStreaming?: boolean;
 }
 
-export function MessageBubble({ role, content, isLoading }: MessageBubbleProps) {
+export function MessageBubble({ role, content, isStreaming }: MessageBubbleProps) {
   const isUser = role === "user";
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-      className={cn(
-        "flex gap-3",
-        isUser ? "flex-row-reverse" : "flex-row",
-      )}
-    >
-      <div
-        className={cn(
-          "flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
-          isUser ? "bg-primary/15" : "bg-secondary",
-        )}
-      >
-        {isUser ? (
-          <User className="h-4 w-4 text-primary" />
-        ) : (
-          <ChefHat className="h-4 w-4 text-secondary-foreground" />
-        )}
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: "easeOut" }} className={cn("flex gap-3", isUser ? "flex-row-reverse" : "flex-row")}>
+      <div className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full", isUser ? "bg-primary/15" : "bg-secondary")}>
+        {isUser ? <User className="h-4 w-4 text-primary" /> : <ChefHat className="h-4 w-4 text-secondary-foreground" />}
       </div>
 
-      <div
-        className={cn(
-          "flex flex-col gap-1",
-          isUser ? "items-end" : "items-start",
-        )}
-      >
-        <div
-          className={cn(
-            isUser ? "chat-bubble-user" : "chat-bubble-ai",
-          )}
-        >
+      <div className={cn("flex flex-col gap-1", isUser ? "items-end" : "items-start")}>
+        <div className={cn(isUser ? "chat-bubble-user" : "chat-bubble-ai")}>
           {isUser ? (
             <p className="text-sm leading-relaxed">{content}</p>
+          ) : isStreaming && !content ? (
+            <TypingIndicator />
           ) : (
-            <MarkdownMessage content={content} />
+            <>
+              <MarkdownMessage content={content} />
+              {isStreaming && <span className="ml-0.5 inline-block animate-pulse text-primary">▋</span>}
+            </>
           )}
         </div>
-
-        {isLoading && !isUser && (
-          <div className="chat-bubble-ai py-2">
-            <TypingIndicator />
-          </div>
-        )}
       </div>
     </motion.div>
   );
