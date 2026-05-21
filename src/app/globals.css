@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -49,72 +50,72 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
+  --background: oklch(0.985 0.005 285.823);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.505 0.213 27.518);
-  --primary-foreground: oklch(0.971 0.013 17.38);
-  --secondary: oklch(0.967 0.001 286.375);
+  --primary: oklch(0.55 0.18 30);
+  --primary-foreground: oklch(0.985 0.005 285.823);
+  --secondary: oklch(0.95 0.01 80);
   --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
+  --muted: oklch(0.95 0.01 80);
+  --muted-foreground: oklch(0.5 0.02 285.938);
+  --accent: oklch(0.95 0.01 80);
   --accent-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.705 0.015 286.067);
-  --chart-1: oklch(0.808 0.114 19.571);
-  --chart-2: oklch(0.637 0.237 25.331);
-  --chart-3: oklch(0.577 0.245 27.325);
-  --chart-4: oklch(0.505 0.213 27.518);
-  --chart-5: oklch(0.444 0.177 26.899);
-  --radius: 0.45rem;
-  --sidebar: oklch(0.985 0 0);
+  --border: oklch(0.9 0.01 285.32);
+  --input: oklch(0.9 0.01 285.32);
+  --ring: oklch(0.55 0.18 30);
+  --chart-1: oklch(0.55 0.18 30);
+  --chart-2: oklch(0.65 0.15 80);
+  --chart-3: oklch(0.5 0.12 200);
+  --chart-4: oklch(0.6 0.15 140);
+  --chart-5: oklch(0.7 0.1 50);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.985 0.005 285.823);
   --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.577 0.245 27.325);
-  --sidebar-primary-foreground: oklch(0.971 0.013 17.38);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
+  --sidebar-primary: oklch(0.55 0.18 30);
+  --sidebar-primary-foreground: oklch(0.985 0.005 285.823);
+  --sidebar-accent: oklch(0.95 0.01 80);
   --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.705 0.015 286.067);
+  --sidebar-border: oklch(0.9 0.01 285.32);
+  --sidebar-ring: oklch(0.55 0.18 30);
 }
 
 .dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.444 0.177 26.899);
-  --primary-foreground: oklch(0.971 0.013 17.38);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.552 0.016 285.938);
-  --chart-1: oklch(0.808 0.114 19.571);
-  --chart-2: oklch(0.637 0.237 25.331);
-  --chart-3: oklch(0.577 0.245 27.325);
-  --chart-4: oklch(0.505 0.213 27.518);
-  --chart-5: oklch(0.444 0.177 26.899);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.637 0.237 25.331);
-  --sidebar-primary-foreground: oklch(0.971 0.013 17.38);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.552 0.016 285.938);
+  --background: oklch(0.17 0.02 285.823);
+  --foreground: oklch(0.95 0.005 285.823);
+  --card: oklch(0.21 0.02 285.823);
+  --card-foreground: oklch(0.95 0.005 285.823);
+  --popover: oklch(0.21 0.02 285.823);
+  --popover-foreground: oklch(0.95 0.005 285.823);
+  --primary: oklch(0.6 0.2 30);
+  --primary-foreground: oklch(0.17 0.02 285.823);
+  --secondary: oklch(0.3 0.02 285.823);
+  --secondary-foreground: oklch(0.95 0.005 285.823);
+  --muted: oklch(0.3 0.02 285.823);
+  --muted-foreground: oklch(0.7 0.02 285.938);
+  --accent: oklch(0.3 0.02 285.823);
+  --accent-foreground: oklch(0.95 0.005 285.823);
+  --destructive: oklch(0.6 0.25 25);
+  --border: oklch(0.3 0.02 285.823);
+  --input: oklch(0.3 0.02 285.823);
+  --ring: oklch(0.6 0.2 30);
+  --chart-1: oklch(0.6 0.2 30);
+  --chart-2: oklch(0.7 0.15 80);
+  --chart-3: oklch(0.5 0.12 200);
+  --chart-4: oklch(0.6 0.15 140);
+  --chart-5: oklch(0.7 0.1 50);
+  --sidebar: oklch(0.21 0.02 285.823);
+  --sidebar-foreground: oklch(0.95 0.005 285.823);
+  --sidebar-primary: oklch(0.6 0.2 30);
+  --sidebar-primary-foreground: oklch(0.17 0.02 285.823);
+  --sidebar-accent: oklch(0.3 0.02 285.823);
+  --sidebar-accent-foreground: oklch(0.95 0.005 285.823);
+  --sidebar-border: oklch(0.3 0.02 285.823);
+  --sidebar-ring: oklch(0.6 0.2 30);
 }
 
 @layer base {
@@ -126,5 +127,87 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+@layer components {
+  .prose-culinary h1 {
+    @apply text-xl font-semibold text-foreground mb-3 mt-4;
+  }
+
+  .prose-culinary h2 {
+    @apply text-lg font-semibold text-foreground mb-2 mt-3;
+  }
+
+  .prose-culinary h3 {
+    @apply text-base font-semibold text-foreground mb-2 mt-3;
+  }
+
+  .prose-culinary p {
+    @apply text-sm text-foreground/90 mb-3 leading-relaxed;
+  }
+
+  .prose-culinary ul {
+    @apply list-disc list-inside mb-3 space-y-1;
+  }
+
+  .prose-culinary ol {
+    @apply list-decimal list-inside mb-3 space-y-1;
+  }
+
+  .prose-culinary li {
+    @apply text-sm text-foreground/90;
+  }
+
+  .prose-culinary blockquote {
+    @apply border-l-4 border-primary/50 bg-primary/5 pl-4 pr-3 py-2 rounded-r-md mb-3;
+  }
+
+  .prose-culinary blockquote p {
+    @apply mb-0 text-sm italic text-foreground/80;
+  }
+
+  .prose-culinary table {
+    @apply w-full text-sm mb-3 border-collapse;
+  }
+
+  .prose-culinary th {
+    @apply border border-border bg-muted px-3 py-2 text-left font-semibold text-foreground;
+  }
+
+  .prose-culinary td {
+    @apply border border-border px-3 py-2 text-foreground/90;
+  }
+
+  .prose-culinary code {
+    @apply bg-muted px-1.5 py-0.5 rounded text-xs font-mono text-foreground;
+  }
+
+  .prose-culinary pre {
+    @apply bg-muted p-3 rounded-md mb-3 overflow-x-auto;
+  }
+
+  .prose-culinary pre code {
+    @apply bg-transparent p-0 text-xs;
+  }
+
+  .prose-culinary strong {
+    @apply font-semibold text-foreground;
+  }
+
+  .prose-culinary a {
+    @apply text-primary underline hover:text-primary/80;
+  }
+
+  .prose-culinary hr {
+    @apply border-border my-4;
+  }
+
+  .chat-bubble-user {
+    @apply bg-primary/10 text-foreground rounded-2xl rounded-br-md px-4 py-2.5;
+  }
+
+  .chat-bubble-ai {
+    @apply bg-card text-foreground rounded-2xl rounded-bl-md px-4 py-3 border border-border;
   }
 }
