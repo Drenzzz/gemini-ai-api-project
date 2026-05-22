@@ -22,7 +22,7 @@ export async function POST(request: Request) {
           model: google(model),
           system,
           messages: modelMessages,
-          maxOutputTokens: 1200,
+          maxOutputTokens: 5000,
         });
 
         return result.toUIMessageStreamResponse();
