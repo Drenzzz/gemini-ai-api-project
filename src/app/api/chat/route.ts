@@ -1,7 +1,7 @@
 import { convertToModelMessages, streamText } from "ai";
 import { ZodError } from "zod";
-import { createGroqClient, getErrorStatus } from "@/lib/groq";
-import { GROQ_MODELS, isLastModel } from "@/lib/models";
+import { createGoogleClient, getErrorStatus } from "@/lib/google";
+import { GOOGLE_MODELS, isLastModel } from "@/lib/models";
 import { buildSystemPrompt } from "@/lib/prompts";
 import { chatRequestSchema } from "@/lib/validation";
 
@@ -12,14 +12,14 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const { messages, tone, dietMode } = chatRequestSchema.parse(body);
-    const groq = createGroqClient();
+    const google = createGoogleClient();
     const modelMessages = await convertToModelMessages(messages.slice(-20));
     const system = buildSystemPrompt(tone, dietMode);
 
-    for (const model of GROQ_MODELS) {
+    for (const model of GOOGLE_MODELS) {
       try {
         const result = streamText({
-          model: groq(model),
+          model: google(model),
           system,
           messages: modelMessages,
           maxOutputTokens: 1200,
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
       return Response.json({ error: "Invalid chat request." }, { status: 400 });
     }
 
-    if (error instanceof Error && error.message === "GROQ_API_KEY is required.") {
+    if (error instanceof Error && error.message === "GEMINI_API_KEY is required.") {
       return Response.json({ error: "Server configuration is incomplete." }, { status: 500 });
     }
 

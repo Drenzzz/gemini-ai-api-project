@@ -1,13 +1,13 @@
-import { createGroq } from "@ai-sdk/groq";
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
 
-export function createGroqClient() {
-  const apiKey = process.env.GROQ_API_KEY;
+export function createGoogleClient() {
+  const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
-    throw new Error("GROQ_API_KEY is required.");
+    throw new Error("GEMINI_API_KEY is required.");
   }
 
-  return createGroq({ apiKey });
+  return createGoogleGenerativeAI({ apiKey });
 }
 
 export function getErrorStatus(error: unknown) {

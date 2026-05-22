@@ -1,12 +1,12 @@
 # Culinary
 
-Modern AI cooking assistant built with `Next.js 16`, `Bun`, `Vercel AI SDK`, and `Groq`.
+Modern AI cooking assistant built with `Next.js 16`, `Bun`, `Vercel AI SDK`, and `Gemini`.
 
 Ask for recipes, ingredient substitutions, healthier alternatives, or practical cooking tips in a conversational chat UI.
 
 ## Features
 
-- Streaming AI chat powered by `Groq`
+- Streaming AI chat powered by `Gemini`
 - Tone modes: `Casual` and `Formal`
 - Diet filters: `Normal`, `Vegetarian`, `Vegan`, `Low Carb`
 - Recipe-friendly Markdown rendering with styled tables and tips
@@ -26,7 +26,7 @@ Ask for recipes, ingredient substitutions, healthier alternatives, or practical 
 - `Bun`
 - `Tailwind CSS v4`
 - `Vercel AI SDK`
-- `@ai-sdk/groq`
+- `@ai-sdk/google`
 - `react-markdown`
 - `remark-gfm`
 - `motion`
@@ -43,7 +43,7 @@ bun install
 
 ### 2. Configure environment variables
 
-Copy `.env.example` to `.env.local` and set your Groq API key:
+Copy `.env.example` to `.env.local` and set your Gemini API key:
 
 ```bash
 cp .env.example .env.local
@@ -52,7 +52,7 @@ cp .env.example .env.local
 Required variable:
 
 ```bash
-GROQ_API_KEY=your_groq_api_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
 ### 3. Run the development server
@@ -86,11 +86,11 @@ Tips for crispy fried chicken that stays crunchy.
 
 - `.env.local` is ignored and should never be committed.
 - The chat history sent to the model is capped to the latest 20 messages.
-- The app uses a model fallback chain when rate limits happen.
+- The app uses a Gemini fallback chain when rate limits happen.
 
 ## Deployment
 
-Deploy to `Vercel` and add the same `GROQ_API_KEY` in the project environment settings.
+Deploy to `Vercel` and add the same `GEMINI_API_KEY` in the project environment settings.
 
 Recommended final checks before deployment:
 
